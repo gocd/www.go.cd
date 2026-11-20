@@ -1,0 +1,63 @@
+This release is a security, maintenance and bug-fix release.
+
+<h4>Security Status</h4>
+
+A number of security issues with authentication & authorization of certain APIs have been responsibly disclosed to
+the GoCD team for which the team _does not have capacity, funding or sponsorship to triage and resolve in present state_.
+
+It is highly recommended that users do not run GoCD in low-trust environments without particular vigilance.
+
+Like many projects in the wider industry, the recent marked improvement in generative AI / LLM penetration testing
+harnesses has lead to a large increase in both discovered vulnerabilities and average report quality of reports. It
+takes significant effort to triage, reproduce, and resolve these issues - and the project does not have sufficient
+support to do so in as timely fashion as it would like.
+
+If your organisation has an interest in supporting the continued maintenanance & security of GoCD, please
+<%= link_to 'contact us', 'https://github.com/chadlwilson' %> and  <%= link_to 'consider sponsoring', 'https://github.com/sponsors/chadlwilson' %>.
+
+<h4>Security Fixes</h4>
+
+There are no security fixes included in this release for issues known to affect GoCD, however there have been
+dozens of upgrades that resolve known vulnerabilities in dependencies. It is not possible to triage them all to validate
+if they affect GoCD, so upgrading to the latest release is always recommended from a security perspective.
+
+<h4>Enhancements</h4>
+
+* <%= link_to_issue 14666, 'pipeline wizard: Show Git repository branch next to repository URL' %>
+* <%= link_to_issue 14666, 'agents UI: Show resources in alphabetical case-insensitive order' %>
+* <%= link_to_issue 14484, 'dashboard: Rework page footer for clarity and brevity' %>
+* <%= link_to_issue 14484, 'container-images: add ability to validate downloaded plugin checksums within images' %>
+* <%= link_to_issue 14516, 'container-images: Migrate Alpine-based container images to pure musl libc' %>
+* <%= link_to_issue 14605, 'performance: Reduce memory usage on Java 25+' %>
+* performance: aggressively slim TFS runtime by 66% to increase Agent bootstrap speed
+* <%= link_to_issue 14326, 'installers: Bundle latest Java 25.0.5.1 release with non-Linux installers & containers' %>
+* installers: Windows installations now work natively on ARM64 (with a self-installed JDK configured in wrapper-properties.conf)
+
+<h4>Bug fixes</h4>
+
+* <%= link_to_issue 14663, 'config-repos: Prevent incorrect dashboard removal of pipelines produced by config repo changes without a SCM revision change' %>
+* <%= link_to_issue 14493, 'plugins: Ensure plugins can utilise all relevant Java packages from modern JDKs' %>
+
+<h4>APIs</h4>
+
+Improvements, deprecations and breaking changes in the API and plugin API have been moved to their respective changelogs
+- <%= link_to_versioned_api '26.2.0','changes-in-26-2-0', 'API changelog for 26.2.0' %> and
+  <%= link_to_versioned_plugin_api '26.2.0','changes-in-gocd-26-2-0', 'Plugin API changelog for 26.2.0' %>.
+
+<h4>Contributors</h4>
+
+<%= [
+  "Chad Wilson",
+  "Santosh Bachar",
+  "Sriram Narayanan",
+  "Yelin Aung",
+].sort.uniq.join(', ')
+%>
+
+<h4>Note</h4>
+
+A more comprehensive list of changes for this release can be found <%= link_to_full_changelog 'here.', 'Release 26.2.0' %>
+
+Found a security issue that needs fixing? Please report it to <%= link_to 'https://hackerone.com/gocd', 'https://hackerone.com/gocd' %>
+
+Please report any issues that you observe on [GitHub issues](https://github.com/gocd/gocd/issues).
