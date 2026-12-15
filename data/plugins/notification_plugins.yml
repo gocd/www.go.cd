@@ -74,3 +74,10 @@
   author_url: https://1and1.github.io
   author_name: IONOS SE
   releases_url: https://github.com/1and1/go-gchat-notifier-plugin/releases/latest
+
+- name: Paymos Payment API Health & Sandbox Notifier
+  description: GoCD Notification API v4.0 plugin that runs signed Paymos API health checks and optional Sandbox invoice smoke tests on completed pipeline stages.
+  readmore_url: https://paymos.io/docs/webhooks
+  author_url: https://paymos.io
+  author_name: Paymos Labs
+  releases_url: https://github.com/Paymos-labs/gocd-paymos/releases/latest
