@@ -69,7 +69,9 @@ for gem in %w(bourbon neat)
   ::SassC.load_paths << File.join(Gem::Specification.find_by_name(gem).full_gem_path, 'core')
 end
 
-activate :autoprefixer
+activate :autoprefixer do
+  ExecJS.runtime = ExecJS::Runtimes::Node # avoid picking up other runtimes, e.g. an unconfigured bun shim
+end
 activate :relative_assets
 activate :blog do |blog|
   blog.sources           = "posts/{year}-{month}-{day}-{title}.html"
