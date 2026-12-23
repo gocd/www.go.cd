@@ -61,3 +61,10 @@
   author_url: https://github.com/gocd-contrib
   author_name: GoCD Contributors
   releases_url: https://github.com/gocd-contrib/gocd-guest-login-plugin/releases/latest
+
+- name: GoCD Generic OIDC Authorization Plugin
+  description: Enables OpenID Connect (OIDC) single sign-on and maps identity provider group claims to GoCD roles.
+  readmore_url: https://github.com/nikhilsbhat/generic-oauth-authorization-plugin
+  author_url: https://github.com/nikhilsbhat
+  author_name: Nikhil Bhat
+  releases_url: https://github.com/nikhilsbhat/generic-oauth-authorization-plugin/releases/latest
