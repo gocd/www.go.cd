@@ -108,3 +108,10 @@
   author_url: https://github.com/indix
   author_name: Indix
   releases_url: https://github.com/indix/mlflow-gocd/releases/latest
+
+- name: FileFerry
+  description: Share a build artifact through an expiring download link with optional password protection.
+  readmore_url: https://github.com/mikando/gocd-fileferry-plugin
+  author_url: https://github.com/mikando
+  author_name: Tiny Smart Apps
+  releases_url: https://github.com/mikando/gocd-fileferry-plugin/releases/latest
