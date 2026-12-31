@@ -9,12 +9,42 @@
 
 }
 
+// Hidden overflow prevents the list of versions from being sticky
+main:has(.all-releases) {
+  overflow: visible;
+}
+
 .all-releases {
   @include clearfix;
   margin: 30px 0;
+  scroll-margin-top: $header-height;
   .release-versions {
-    height: 500px;
-    overflow-y: scroll;
+    position: sticky;
+    top: $header-height;
+    height: calc(100vh - #{$header-height});
+    overflow: hidden scroll;
+    .new-major {
+      border-top: 3px solid $border-color;
+    }
+  }
+  .tab-accordion_heading {
+    scroll-margin-top: $header-height;
+    @media (max-width: $screen-xs-max) {
+      &.collapsed {
+        background-color: $accorion-header-bg;
+        border-color: $border-color;
+        color: #666;
+        + .tab_content {
+          display: none !important;
+        }
+      }
+    }
+  }
+  .release-date {
+    display: block;
+    color: inherit;
+    font-size: 13px;
+    opacity: 0.7;
   }
   .content {
     width: 100%;

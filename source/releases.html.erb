@@ -30,7 +30,7 @@ meta_keywords: "GoCD, continuous delivery, goforcd, open source, software, contr
   <div class="v-tabs all-releases">
     <ul class="tabs tab-container-marker release-versions">
       <%  releases.each_with_index do |release, index| %>
-      <li rel="tab-<%= release.gsub('.', '-') %>" class="tab-marker<%= ' active' if index == 0 %>"><%= release %><%= ' (latest)' if index == 0 %></li>
+      <li rel="tab-<%= release.gsub('.', '-') %>" class="tab-marker<%= ' active' if index == 0 %><%= ' new-major' if index > 0 && release.to_i != releases[index - 1].to_i %>"><%= release %><%= ' (latest)' if index == 0 %></li>
       <% end %>
     </ul>
 
@@ -51,5 +51,42 @@ meta_keywords: "GoCD, continuous delivery, goforcd, open source, software, contr
 <script>
 jQuery(document).ready(function($) {
   startTabContainer();
+
+  $(".release-versions .tab-marker").on("click", function() {
+    var notes = $(".all-releases")[0];
+    if (notes.getBoundingClientRect().top < 0) {
+      notes.scrollIntoView();
+    }
+  });
+
+  $(".all-releases .tab-accordion_heading").on("click", function(event) {
+    var heading = $(this);
+    if (heading.hasClass("d_active")) {
+      heading.toggleClass("collapsed");
+      event.stopPropagation();
+    } else {
+      $(".all-releases .collapsed").removeClass("collapsed");
+      setTimeout(function() { heading[0].scrollIntoView(); });
+    }
+  });
+
+  $.getJSON("https://download.gocd.org/releases.json", function(releases) {
+    var releasesByVersion = {};
+    releases.forEach(function(release) { releasesByVersion[release.go_version] = release; });
+
+    $(".all-releases .tab-marker").each(function() {
+      var version = $(this).attr("rel").replace("tab-", "").replace(/-/g, ".");
+      var release = releasesByVersion[version];
+      var label;
+      if (release) {
+        label = release.release_time_readable ? release.release_time_readable.substring(0, 10) : "20" + version.split(".")[0];
+      } else if (version !== "<%= releases.first %>") { // notes for the latest may be published before its release
+        label = "withdrawn";
+      }
+      if (label) {
+        $(this).append($("<small class='release-date'>").text(label));
+      }
+    });
+  });
 });
 </script>
