@@ -219,12 +219,12 @@
   }
 
   code {
-    font-family: 'Courier New', monospace;
-    font-size: medium;
+    font-family: monospace;
+    font-size-adjust: 0.44; // match lowercase height of URWGeometric
   }
 
   pre > code {
-    font-family: monospace;
+    font-size-adjust: none;
     font-size: inherit;
   }
 }

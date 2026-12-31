@@ -79,7 +79,8 @@ module GoCDHelpers
   def link_to_issue(number, text = '')
     number = number.to_s.gsub(/#.*/, '')
 
-    concat_content(link_to("##{number}", "https://github.com/gocd/gocd/issues/#{number}"))
+    concat_content(link_to("<code>##{number}</code>", "https://github.com/gocd/gocd/issues/#{number}"))
+    concat_content("<code>#{'&nbsp;' * (5 - number.length)}</code>") if text != '' && number.length < 5
     concat_content(' - ') unless text == ''
     concat_content(text)
   end

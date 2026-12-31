@@ -41,6 +41,14 @@
     }
   }
 
+  code {
+    font-size-adjust: 0.44; // match lowercase height of URWGeometric
+  }
+
+  pre > code {
+    font-size-adjust: none;
+  }
+
   figure {
     display: block;
     margin: 10px;
