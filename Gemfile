@@ -4,7 +4,7 @@ ruby '~> 4.0.0'
 # Middleman Gems
 gem 'middleman'
 gem 'sassc', github: 'sass/sassc-ruby', ref: 'refs/pull/233/head' # Allow use of dart-sass/sass-embedded to replace sassc
-gem 'sassc-embedded'
+gem 'sassc-embedded', '< 2' # Sass 2 removes slash division, which bootstrap-sass 3.x relies on
 gem 'middleman-autoprefixer'
 gem 'middleman-sprockets'
 gem 'middleman-blog'
