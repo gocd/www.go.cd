@@ -5,7 +5,8 @@ name: Testing For PRs
 on: [ pull_request ]
 
 concurrency:
-  group: ${{ github.workflow }}
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -13,6 +14,10 @@ permissions:
 jobs:
   complete_build:
     runs-on: ubuntu-latest
+    # Avoid being rate limited when checking links
+    concurrency:
+      group: complete-build
+      queue: max
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
