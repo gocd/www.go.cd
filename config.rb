@@ -54,6 +54,12 @@ REDIRECTS = {
   "enterprise-campaign/index.html"              => "/index.html",
 }
 
+# Tilt 2.9+ maps 'html.erb' separately from 'erb', but Middleman 4.6 only registers its template class for 'erb'. Without this,
+# *.html.erb files bypass it and block helpers such as `<% link_to ... do %>` silently lose their output.
+after_configuration do
+  ::Tilt.prefer(::Middleman::Renderers::ERb::Template, 'html.erb')
+end
+
 activate :sprockets do |config|
   # No idea why this is needed or helps fix sass imports, but it did... https://github.com/middleman/middleman-sprockets/issues/127#issuecomment-736958140
   config.supported_output_extensions = ['.js']
