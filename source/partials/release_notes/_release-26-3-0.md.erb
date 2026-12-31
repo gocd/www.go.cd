@@ -3,7 +3,7 @@ is treated, so please review the [upgrade notes](#upgrade-notes-26-3-0) before u
 
 <h4>Security Status</h4>
 
-Due to the ongoing AI security "bugpocalypse", more vulnerabilities have been reported and resolved in this release (37)
+Due to the ongoing AI security "bugpocalypse", more vulnerabilities have been reported and resolved in this release (38)
 than were published for all GoCD releases since 2019, combined.
 
 This does not mean that GoCD's quality has degraded: 95% have been present for more than 6 years,
@@ -25,12 +25,12 @@ This release has a large number of important security fixes relating to authoriz
 GoCD server, cross-site scripting & potential disclosure of credentials. We recommend all users upgrade to this version as soon as
 possible to safeguard your GoCD server.
 
-There are 37 distinct vulnerabilities resolved in this release
+There are 38 distinct vulnerabilities resolved in this release
 
 * 2 are of _critical_ severity (<%= link_to 'CVSS v4.0', 'https://www.first.org/cvss/v4.0/' %> base score of 9.3). These
   allow any user with a valid GoCD account to bypass authorization on some APIs, potentially gaining access to the
   credentials used by jobs.
-* 9 are of _high_ severity (base scores between 7.0 and 8.8). Some of these can be exploited _without a GoCD account_, either
+* 10 are of _high_ severity (base scores between 7.0 and 8.8). Some of these can be exploited _without a GoCD account_, either
   directly over the network or by having a logged-in user follow a malicious link. The others require the ability to
   configure pipelines or config repositories, or to control the artifacts published by a job.
 * 26 are of _low-to-medium_ severity (base scores up to 6.9). Almost all of these require a valid GoCD user account, a registered
@@ -71,6 +71,7 @@ Most of the vulnerabilities resolved in this release were responsibly disclosed 
 <%= link_to 'Aeg1sx', 'https://github.com/Aeg1sx' %> (2 medium),
 <%= link_to 'Esdras Dago', 'https://github.com/0xChackal' %> (1 high, 1 low),
 <%= link_to 'Chi Zhang', 'https://github.com/izefoea' %> (1 medium, 1 low),
+<%= link_to 'Batuhan Kıskaç', 'https://github.com/batuhankiskac' %> (1 high),
 <%= link_to 'Josh K', 'https://github.com/H8D3S' %> (1 high),
 <%= link_to 'MitexiW', 'https://github.com/MitexiW' %> (1 high),
 <%= link_to 'Mohammed Faris', 'https://github.com/M7Faris' %> (1 high),
@@ -147,6 +148,8 @@ _Other_
 
 * <%= link_to_issue 14624, 'Customised config/jetty.xml files are replaced during the upgrade to Jetty 12' %>, so any changes need to be re-applied.
 * Git 2.11 or later is now required on servers and agents.
+* <%= link_to_issue 14963, 'Perforce materials can no longer be checked out if they contain symbolic links pointing outside the material\'s directory' %>.
+  Remove such links from the depot, or exclude them from the material's view.
 
 <h4>Enhancements</h4>
 
@@ -214,6 +217,7 @@ Improvements, deprecations and breaking changes in the API and plugin API have b
   "Ampleforth (shane11235)",
   "asakai-dev (null41)",
   "b0b0haha",
+  "Batuhan Kıskaç (batuhankiskac)",
   "boubakiki",
   "Chad Wilson",
   "Esdras Dago (0xChackal, chackal)",
